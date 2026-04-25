@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EV Technology Beginner Guide | 电动车技术入门 | មគ្គុទេសក៍យានយន្តអគ្គិសនី</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #f6f8f7;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #d1d5db;
+      --soft: #e6fffb;
+      --warning: #fff7ed;
+      --shadow: 0 12px 28px rgba(15, 118, 110, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Noto Sans Khmer", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: white;
+      padding: 48px 20px 36px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 auto 14px;
+      max-width: 1000px;
+      font-size: clamp(28px, 5vw, 46px);
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    header p {
+      margin: 0 auto;
+      max-width: 820px;
+      font-size: 17px;
+      opacity: 0.95;
+    }
+
+    .language-bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .language-bar button {
+      border: 1px solid var(--primary);
+      background: white;
+      color: var(--primary-dark);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .language-bar button.active,
+    .language-bar button:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+
+    .section {
+      background: var(--card);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 26px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(15, 118, 110, 0.08);
+    }
+
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: clamp(22px, 3vw, 30px);
+      color: var(--primary-dark);
+      line-height: 1.3;
+    }
+
+    .section h3 {
+      margin: 22px 0 10px;
+      font-size: 20px;
+      color: #0f766e;
+    }
+
+    .lead {
+      font-size: 18px;
+      color: #374151;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: #fbfffd;
+      border: 1px solid #ccfbf1;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .card strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      overflow: hidden;
+      border-radius: 14px;
+      font-size: 15px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: var(--soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    tr:nth-child(even) td {
+      background: #fafafa;
+    }
+
+    .highlight {
+      background: var(--warning);
+      border-left: 5px solid #fb923c;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 16px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      background: #ecfeff;
+      color: #155e75;
+      border: 1px solid #a5f3fc;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 18px 42px;
+      font-size: 14px;
+    }
+
+    [data-lang] {
+      display: none;
+    }
+
+    [data-lang].active {
+      display: block;
+    }
+
+    @media (max-width: 820px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 20px;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: normal;
+      }
+
+      .language-bar {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div data-lang="zh" class="active">
+      <h1>电动车技术入门：从参数看懂真实使用体验</h1>
+      <p>用简单语言解释电池、电机、控制器、刹车、轮胎和车身结构，帮助用户更理性地选择适合自己的电动车。</p>
+    </div>
+    <div data-lang="en">
+      <h1>EV Technology Beginner Guide: From Specifications to Real Riding Experience</h1>
+      <p>A simple guide to batteries, motors, controllers, brakes, tires, and vehicle structure, helping riders choose the right electric vehicle with confidence.</p>
+    </div>
+    <div data-lang="km">
+      <h1>មគ្គុទេសក៍បច្ចេកវិទ្យាយានយន្តអគ្គិសនីសម្រាប់អ្នកចាប់ផ្តើម</h1>
+      <p>ការពន្យល់ងាយយល់អំពីថ្ម ម៉ូទ័រ ឧបករណ៍បញ្ជា ហ្វ្រាំង សំបកកង់ និងរចនាសម្ព័ន្ធរថយន្ត ដើម្បីជួយអ្នកជ្រើសរើសយានយន្តអគ្គិសនីឱ្យសមស្របនឹងការប្រើប្រាស់ប្រចាំថ្ងៃ។</p>
+    </div>
+  </header>
+
+  <nav class="language-bar">
+    <button class="active" onclick="setLanguage('zh', this)">中文</button>
+    <button onclick="setLanguage('en', this)">English</button>
+    <button onclick="setLanguage('km', this)">ភាសាខ្មែរ</button>
+  </nav>
+
+  <main>
+    <!-- Chinese Version -->
+    <div data-lang="zh" class="active">
+      <section class="section">
+        <h2>1. 引言：电动车不是“加了电池的摩托”</h2>
+        <p class="lead">现代电动车由电池、电机、控制器、刹车、轮胎和车架结构共同组成。每一个部件都会影响实际体验，包括续航、速度、安全性、舒适度和充电便利性。</p>
+        <p>这份指南以爱玛部分车型为例，例如 Joy Bean、EX3、Linbo、CoolMan 和 Luna，帮助初学者理解电压、电池容量、电机功率、刹车类型等参数如何转化为真实骑行体验。</p>
+      </section>
+
+      <section class="section">
+        <h2>2. 电池系统：决定续航、重量和充电体验</h2>
+        <p>电池是电动车最核心的部件之一，直接影响续航、整车重量、充电便利性和长期耐用性。</p>
+        <h3>电池类型对比</h3>
+        <table>
+          <tr><th>电池类型</th><th>代表车型</th><th>实际影响</th></tr>
+          <tr><td>石墨烯铅酸电池</td><td>Joy Bean、CoolMan、EX3</td><td>成本较低，适合日常通勤；缺点是重量较大。</td></tr>
+          <tr><td>锂电池</td><td>EX3 Lithium、Linbo</td><td>重量更轻，能量密度更高，车辆更容易操控，适合需要更高续航但不想车身太重的用户。</td></tr>
+          <tr><td>磷酸铁锂电池 LFP</td><td>高配 Luna</td><td>热稳定性更好，循环寿命更长，适合长距离骑行和更重视安全、耐用性的用户。</td></tr>
+        </table>
+        <h3>充电速度怎么理解？</h3>
+        <table>
+          <tr><th>充电电流</th><th>代表车型</th><th>实际意义</th></tr>
+          <tr><td>1.8A</td><td>Joy Bean</td><td>充电较慢，适合晚上充、白天用。</td></tr>
+          <tr><td>3A</td><td>Linbo、CoolMan</td><td>充电速度和用电效率较均衡，适合日常使用。</td></tr>
+          <tr><td>6A</td><td>Luna</td><td>充电速度更快，适合大容量电池和长续航车型。</td></tr>
+        </table>
+        <div class="highlight">简单理解：充电电流越大，通常充电越快；但最终充电时间还要看电池容量大小。</div>
+      </section>
+
+      <section class="section">
+        <h2>3. 安全控制：刹车、轮胎和防滑系统</h2>
+        <p>车速越高、车身越重，对刹车系统的要求也越高。</p>
+        <table>
+          <tr><th>刹车配置</th><th>常见车型</th><th>实际意义</th></tr>
+          <tr><td>前后鼓刹</td><td>Joy Bean、EX3</td><td>结构简单，维护方便，适合低速或中低速城市通勤。</td></tr>
+          <tr><td>前碟后鼓</td><td>Linbo、中配 Luna</td><td>前轮制动力更好，后轮保持较低成本，适合中速通勤。</td></tr>
+          <tr><td>前后碟刹</td><td>高配 Luna</td><td>制动力更强，散热更好，适合高速或更高负载场景。</td></tr>
+        </table>
+        <p>部分高配车型配备 TCS 牵引力控制系统，可在湿滑、泥泞或不平稳路面上减少打滑。真空胎相比传统内胎轮胎，通常抗扎能力更好，漏气速度更慢，骑行稳定性更高。</p>
+      </section>
+
+      <section class="section">
+        <h2>4. 整车结构：SKD、尺寸和舒适性</h2>
+        <p>SKD 是 Semi-Knocked Down 的缩写，即半散件组装。车辆在工厂完成部分关键组装，再运到目的地进行最终装配。这种方式有助于降低运输成本，同时保证关键结构件的基本质量。</p>
+        <div class="grid">
+          <div class="card"><strong>离地间隙</strong>离地间隙越高，通过减速带、坑洼路面时越不容易刮到底盘。</div>
+          <div class="card"><strong>坐垫长度</strong>坐垫越长，载人或长时间骑行时越舒适。</div>
+          <div class="card"><strong>脚踏空间</strong>脚踏空间越大，腿部姿势越自然，长途骑行更舒服。</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>5. 性能表现：电机功率、续航和爬坡能力</h2>
+        <p>电机功率会影响加速、爬坡、载重和高速保持能力。</p>
+        <table>
+          <tr><th>用户类型</th><th>代表车型</th><th>电机功率</th><th>续航</th><th>适合场景</th></tr>
+          <tr><td>城市短途通勤</td><td>Joy Bean</td><td>350W</td><td>40–45 km</td><td>短距离通勤、停车方便、轻量使用。</td></tr>
+          <tr><td>中长距离骑行</td><td>EX3 Lithium / Luna</td><td>600W–1200W</td><td>70–90 km</td><td>更长距离、更高载重、更强动力需求。</td></tr>
+        </table>
+        <h3>功率和爬坡能力</h3>
+        <table>
+          <tr><th>电机功率</th><th>代表车型</th><th>爬坡能力</th><th>实际意义</th></tr>
+          <tr><td>600W</td><td>EX3</td><td>约 8°</td><td>适合普通城市道路、天桥、小坡。</td></tr>
+          <tr><td>1200W</td><td>高配 Luna</td><td>约 15°</td><td>更适合陡坡、地下车库坡道、载人或重载场景。</td></tr>
+        </table>
+        <div class="highlight">电机功率不只是决定最高速度，也决定车辆在坡道、重载和复杂路况下是否有足够动力。</div>
+      </section>
+
+      <section class="section">
+        <h2>6. 总结：选车不是看最大参数，而是看是否适合使用场景</h2>
+        <p>短途城市代步可选择 Joy Bean 这类轻便车型；如果需要更长续航、更强动力和更好舒适性，EX3 Lithium 或 Luna 会更适合；如果重视安全和耐用性，可优先关注磷酸铁锂电池、碟刹、TCS 和真空胎等配置。</p>
+        <div class="tag-row"><span class="tag">电池类型</span><span class="tag">充电速度</span><span class="tag">刹车安全</span><span class="tag">舒适尺寸</span><span class="tag">电机功率</span></div>
+      </section>
+    </div>
+
+    <!-- English Version -->
+    <div data-lang="en">
+      <section class="section">
+        <h2>1. Introduction: EVs Are More Than Scooters with Batteries</h2>
+        <p class="lead">Modern electric vehicles are integrated systems made up of batteries, motors, controllers, brakes, tires, and vehicle frames. Each component affects range, speed, safety, comfort, and charging convenience.</p>
+        <p>Using AIMA models such as Joy Bean, EX3, Linbo, CoolMan, and Luna as examples, this guide explains how specifications like voltage, battery capacity, motor power, and brake type translate into real riding experience.</p>
+      </section>
+
+      <section class="section">
+        <h2>2. Battery System: Range, Weight, and Charging</h2>
+        <p>The battery is one of the most important parts of an EV. It directly affects range, vehicle weight, charging convenience, and long-term durability.</p>
+        <h3>Battery Type Comparison</h3>
+        <table>
+          <tr><th>Battery Type</th><th>Typical Models</th><th>Practical Impact</th></tr>
+          <tr><td>Graphene Lead-Acid</td><td>Joy Bean, CoolMan, EX3</td><td>Lower cost and suitable for daily commuting, but heavier than lithium batteries.</td></tr>
+          <tr><td>Lithium-Ion</td><td>EX3 Lithium, Linbo</td><td>Lighter weight and higher energy density. Easier to handle and suitable for riders who need more range without adding too much weight.</td></tr>
+          <tr><td>LFP Battery</td><td>High-end Luna</td><td>Better thermal stability and longer cycle life. Suitable for long-distance riders who value safety and durability.</td></tr>
+        </table>
+        <h3>Understanding Charging Speed</h3>
+        <table>
+          <tr><th>Charging Current</th><th>Typical Model</th><th>Meaning for Riders</th></tr>
+          <tr><td>1.8A</td><td>Joy Bean</td><td>Slower charging, suitable for overnight charging.</td></tr>
+          <tr><td>3A</td><td>Linbo, CoolMan</td><td>Balanced charging speed for daily use.</td></tr>
+          <tr><td>6A</td><td>Luna</td><td>Faster charging, suitable for larger batteries and long-range models.</td></tr>
+        </table>
+        <div class="highlight">Simple rule: higher charging current usually means faster charging, but total charging time also depends on battery capacity.</div>
+      </section>
+
+      <section class="section">
+        <h2>3. Safety and Control: Brakes, Tires, and Stability</h2>
+        <p>As vehicle speed and weight increase, braking performance becomes more important.</p>
+        <table>
+          <tr><th>Brake Setup</th><th>Typical Models</th><th>Practical Meaning</th></tr>
+          <tr><td>Front and Rear Drum Brakes</td><td>Joy Bean, EX3</td><td>Simple and easy to maintain. Suitable for low-to-medium-speed city commuting.</td></tr>
+          <tr><td>Front Disc + Rear Drum</td><td>Linbo, mid-tier Luna</td><td>Better front braking performance while keeping cost reasonable. Suitable for medium-speed commuting.</td></tr>
+          <tr><td>Front and Rear Disc Brakes</td><td>High-spec Luna</td><td>Stronger braking force and better heat dissipation. Suitable for higher speeds or heavier loads.</td></tr>
+        </table>
+        <p>Premium models may include TCS, or Traction Control System, which helps reduce wheel slip on wet, muddy, or unstable roads. Tubeless tires generally provide better puncture resistance, slower air leakage, and more stable handling than traditional tube tires.</p>
+      </section>
+
+      <section class="section">
+        <h2>4. Vehicle Build: SKD, Size, and Comfort</h2>
+        <p>SKD stands for Semi-Knocked Down. It means the vehicle is partially assembled at the factory and then completed locally. This helps reduce shipping costs while keeping key structural components pre-assembled for quality control.</p>
+        <div class="grid">
+          <div class="card"><strong>Ground Clearance</strong>Higher clearance helps the vehicle pass speed bumps and uneven roads without scraping the underbody.</div>
+          <div class="card"><strong>Seat Length</strong>A longer seat improves comfort, especially when carrying a passenger or riding for a longer time.</div>
+          <div class="card"><strong>Pedal Space</strong>Larger pedal space gives the rider a more natural leg position and improves comfort on longer rides.</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>5. Performance: Motor Power, Range, and Climbing Ability</h2>
+        <p>Motor power affects acceleration, climbing ability, load capacity, and the ability to maintain speed.</p>
+        <table>
+          <tr><th>Rider Type</th><th>Example Model</th><th>Motor Power</th><th>Range</th><th>Best For</th></tr>
+          <tr><td>Urban Commuter</td><td>Joy Bean</td><td>350W</td><td>40–45 km</td><td>Short daily trips, easy parking, and light city use.</td></tr>
+          <tr><td>Longer-Distance Rider</td><td>EX3 Lithium / Luna</td><td>600W–1200W</td><td>70–90 km</td><td>Longer trips, heavier loads, and stronger power needs.</td></tr>
+        </table>
+        <h3>Motor Power and Gradeability</h3>
+        <table>
+          <tr><th>Motor Power</th><th>Example Model</th><th>Gradeability</th><th>Practical Meaning</th></tr>
+          <tr><td>600W</td><td>EX3</td><td>About 8°</td><td>Suitable for normal city roads, overpasses, and small slopes.</td></tr>
+          <tr><td>1200W</td><td>High-spec Luna</td><td>About 15°</td><td>Better for steep driveways, parking ramps, passengers, or heavier loads.</td></tr>
+        </table>
+        <div class="highlight">Motor power is not only about top speed. It also affects performance on slopes, under load, and on difficult roads.</div>
+      </section>
+
+      <section class="section">
+        <h2>6. Conclusion: Choose Based on Real Use, Not Only Big Numbers</h2>
+        <p>For short city trips, a compact model like Joy Bean is economical and convenient. For longer range, stronger power, and better comfort, EX3 Lithium or Luna may be more suitable. For safety and durability, pay attention to LFP batteries, disc brakes, TCS, and tubeless tires.</p>
+        <div class="tag-row"><span class="tag">Battery Type</span><span class="tag">Charging Speed</span><span class="tag">Brake Safety</span><span class="tag">Comfort Size</span><span class="tag">Motor Power</span></div>
+      </section>
+    </div>
+
+    <!-- Khmer Version -->
+    <div data-lang="km">
+      <section class="section">
+        <h2>1. សេចក្តីផ្តើម៖ យានយន្តអគ្គិសនីមិនមែនគ្រាន់តែជាម៉ូតូដែលបន្ថែមថ្មទេ</h2>
+        <p class="lead">យានយន្តអគ្គិសនីសម័យថ្មីរួមបញ្ចូលថ្ម ម៉ូទ័រ ឧបករណ៍បញ្ជា ហ្វ្រាំង សំបកកង់ និងគ្រោងរថយន្ត។ គ្រឿងបន្លាស់នីមួយៗប៉ះពាល់ដល់ចម្ងាយបើកបរ ល្បឿន សុវត្ថិភាព ផាសុកភាព និងភាពងាយស្រួលក្នុងការសាកថ្ម។</p>
+        <p>មគ្គុទេសក៍នេះប្រើម៉ូដែល AIMA ដូចជា Joy Bean, EX3, Linbo, CoolMan និង Luna ជាឧទាហរណ៍ ដើម្បីពន្យល់ថា វ៉ុល សមត្ថភាពថ្ម កម្លាំងម៉ូទ័រ និងប្រភេទហ្វ្រាំង មានន័យយ៉ាងដូចម្តេចចំពោះបទពិសោធន៍ជិះពិតប្រាកដ។</p>
+      </section>
+
+      <section class="section">
+        <h2>2. ប្រព័ន្ធថ្ម៖ ចម្ងាយបើកបរ ទម្ងន់ និងការសាក</h2>
+        <p>ថ្មគឺជាផ្នែកសំខាន់បំផុតមួយរបស់យានយន្តអគ្គិសនី។ វាប៉ះពាល់ដោយផ្ទាល់ដល់ចម្ងាយបើកបរ ទម្ងន់រថយន្ត ភាពងាយស្រួលក្នុងការសាក និងអាយុកាលប្រើប្រាស់រយៈពេលវែង។</p>
+        <h3>ការប្រៀបធៀបប្រភេទថ្ម</h3>
+        <table>
+          <tr><th>ប្រភេទថ្ម</th><th>ម៉ូដែលឧទាហរណ៍</th><th>អត្ថន័យសម្រាប់អ្នកប្រើប្រាស់</th></tr>
+          <tr><td>ថ្មអាស៊ីតសំណ Graphene</td><td>Joy Bean, CoolMan, EX3</td><td>តម្លៃទាប សមស្របសម្រាប់ការធ្វើដំណើរប្រចាំថ្ងៃ ប៉ុន្តែមានទម្ងន់ធ្ងន់ជាងថ្មលីចូម។</td></tr>
+          <tr><td>ថ្ម Lithium-Ion</td><td>EX3 Lithium, Linbo</td><td>ទម្ងន់ស្រាល និងមានដង់ស៊ីតេថាមពលខ្ពស់។ ងាយបញ្ជា និងសមស្របសម្រាប់អ្នកដែលត្រូវការចម្ងាយបើកបរច្រើនជាងមុន។</td></tr>
+          <tr><td>ថ្ម LFP</td><td>Luna កម្រិតខ្ពស់</td><td>មានស្ថេរភាពកម្ដៅល្អ និងអាយុកាលវដ្តសាកយូរ។ សមស្របសម្រាប់ការធ្វើដំណើរឆ្ងាយ និងអ្នកដែលផ្តោតលើសុវត្ថិភាព និងភាពធន់។</td></tr>
+        </table>
+        <h3>យល់អំពីល្បឿនសាកថ្ម</h3>
+        <table>
+          <tr><th>ចរន្តសាក</th><th>ម៉ូដែលឧទាហរណ៍</th><th>អត្ថន័យជាក់ស្តែង</th></tr>
+          <tr><td>1.8A</td><td>Joy Bean</td><td>សាកយឺតជាង សមស្របសម្រាប់សាកពេលយប់។</td></tr>
+          <tr><td>3A</td><td>Linbo, CoolMan</td><td>ល្បឿនសាកសមរម្យ សមស្របសម្រាប់ការប្រើប្រាស់ប្រចាំថ្ងៃ។</td></tr>
+          <tr><td>6A</td><td>Luna</td><td>សាកលឿនជាង សមស្របសម្រាប់ថ្មធំ និងម៉ូដែលចម្ងាយឆ្ងាយ។</td></tr>
+        </table>
+        <div class="highlight">ងាយយល់៖ ចរន្តសាកកាន់តែខ្ពស់ ជាទូទៅសាកកាន់តែលឿន ប៉ុន្តែពេលសាកសរុបក៏អាស្រ័យលើទំហំថ្មផងដែរ។</div>
+      </section>
+
+      <section class="section">
+        <h2>3. សុវត្ថិភាព និងការបញ្ជា៖ ហ្វ្រាំង សំបកកង់ និងស្ថេរភាព</h2>
+        <p>នៅពេលល្បឿន និងទម្ងន់រថយន្តកើនឡើង សមត្ថភាពហ្វ្រាំងក៏កាន់តែសំខាន់។</p>
+        <table>
+          <tr><th>ប្រភេទហ្វ្រាំង</th><th>ម៉ូដែលឧទាហរណ៍</th><th>អត្ថន័យជាក់ស្តែង</th></tr>
+          <tr><td>ហ្វ្រាំង Drum មុខ និងក្រោយ</td><td>Joy Bean, EX3</td><td>រចនាសម្ព័ន្ធសាមញ្ញ និងថែទាំងាយ។ សមស្របសម្រាប់ការបើកបរល្បឿនទាប ឬមធ្យមក្នុងទីក្រុង។</td></tr>
+          <tr><td>ហ្វ្រាំង Disc មុខ + Drum ក្រោយ</td><td>Linbo, Luna កម្រិតមធ្យម</td><td>ហ្វ្រាំងមុខមានប្រសិទ្ធភាពល្អជាង ខណៈដែលតម្លៃនៅតែសមរម្យ។ សមស្របសម្រាប់ការបើកបរល្បឿនមធ្យម។</td></tr>
+          <tr><td>ហ្វ្រាំង Disc មុខ និងក្រោយ</td><td>Luna កម្រិតខ្ពស់</td><td>កម្លាំងហ្វ្រាំងខ្លាំង និងបញ្ចេញកម្តៅបានល្អ។ សមស្របសម្រាប់ល្បឿនខ្ពស់ ឬផ្ទុកទម្ងន់ច្រើន។</td></tr>
+        </table>
+        <p>ម៉ូដែលកម្រិតខ្ពស់អាចមានប្រព័ន្ធ TCS ដែលជួយកាត់បន្ថយការរអិលកង់លើផ្លូវសើម ដីភក់ ឬផ្លូវមិនស្ថិតស្ថេរ។ សំបកកង់គ្មានបំពង់ខាងក្នុងជាទូទៅធន់នឹងការចាក់បែកបានល្អជាង លេចខ្យល់យឺតជាង និងមានស្ថេរភាពល្អជាង។</p>
+      </section>
+
+      <section class="section">
+        <h2>4. រចនាសម្ព័ន្ធរថយន្ត៖ SKD ទំហំ និងផាសុកភាព</h2>
+        <p>SKD មានន័យថា Semi-Knocked Down។ នេះមានន័យថា រថយន្តត្រូវបានដំឡើងខ្លះនៅរោងចក្រ ហើយបញ្ចប់ការដំឡើងនៅទីតាំងក្នុងស្រុក។ វាជួយកាត់បន្ថយថ្លៃដឹកជញ្ជូន និងរក្សាគុណភាពផ្នែកសំខាន់ៗ។</p>
+        <div class="grid">
+          <div class="card"><strong>កម្ពស់ពីដី</strong>កម្ពស់ពីដីកាន់តែខ្ពស់ អាចឆ្លងកាត់រនាំងបន្ថយល្បឿន និងផ្លូវមិនស្មើបានកាន់តែងាយ ដោយមិនងាយប៉ះផ្នែកក្រោម។</div>
+          <div class="card"><strong>ប្រវែងកៅអី</strong>កៅអីវែងជួយឱ្យមានផាសុកភាព ជាពិសេសពេលដឹកអ្នករួមដំណើរ ឬជិះរយៈពេលយូរ។</div>
+          <div class="card"><strong>កន្លែងដាក់ជើង</strong>កន្លែងដាក់ជើងធំធ្វើឱ្យទីតាំងជើងធម្មជាតិជាងមុន និងមានផាសុកភាពក្នុងការជិះឆ្ងាយ។</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>5. សមត្ថភាព៖ កម្លាំងម៉ូទ័រ ចម្ងាយបើកបរ និងសមត្ថភាពឡើងចំណោត</h2>
+        <p>កម្លាំងម៉ូទ័រប៉ះពាល់ដល់ការបង្កើនល្បឿន សមត្ថភាពឡើងចំណោត សមត្ថភាពដឹកទម្ងន់ និងការរក្សាល្បឿន។</p>
+        <table>
+          <tr><th>ប្រភេទអ្នកប្រើប្រាស់</th><th>ម៉ូដែលឧទាហរណ៍</th><th>កម្លាំងម៉ូទ័រ</th><th>ចម្ងាយបើកបរ</th><th>សមស្របសម្រាប់</th></tr>
+          <tr><td>ធ្វើដំណើរខ្លីក្នុងទីក្រុង</td><td>Joy Bean</td><td>350W</td><td>40–45 km</td><td>ធ្វើដំណើរប្រចាំថ្ងៃចម្ងាយខ្លី ចតងាយ និងប្រើប្រាស់ស្រាល។</td></tr>
+          <tr><td>ធ្វើដំណើរមធ្យម ឬឆ្ងាយ</td><td>EX3 Lithium / Luna</td><td>600W–1200W</td><td>70–90 km</td><td>ធ្វើដំណើរឆ្ងាយ ផ្ទុកទម្ងន់ច្រើន និងត្រូវការកម្លាំងខ្លាំងជាង។</td></tr>
+        </table>
+        <h3>កម្លាំងម៉ូទ័រ និងសមត្ថភាពឡើងចំណោត</h3>
+        <table>
+          <tr><th>កម្លាំងម៉ូទ័រ</th><th>ម៉ូដែលឧទាហរណ៍</th><th>សមត្ថភាពឡើងចំណោត</th><th>អត្ថន័យជាក់ស្តែង</th></tr>
+          <tr><td>600W</td><td>EX3</td><td>ប្រហែល 8°</td><td>សមស្របសម្រាប់ផ្លូវទីក្រុងធម្មតា ស្ពានអាកាស និងចំណោតតូចៗ។</td></tr>
+          <tr><td>1200W</td><td>Luna កម្រិតខ្ពស់</td><td>ប្រហែល 15°</td><td>ល្អសម្រាប់ចំណោតខ្ពស់ ផ្លូវឡើងចំណតក្រោមដី ដឹកអ្នករួមដំណើរ ឬផ្ទុកទម្ងន់ច្រើន។</td></tr>
+        </table>
+        <div class="highlight">កម្លាំងម៉ូទ័រមិនមែនមានន័យត្រឹមតែល្បឿនអតិបរមាទេ។ វាក៏ប៉ះពាល់ដល់សមត្ថភាពលើចំណោត ពេលផ្ទុកទម្ងន់ និងលើផ្លូវពិបាកផងដែរ។</div>
+      </section>
+
+      <section class="section">
+        <h2>6. សេចក្តីសន្និដ្ឋាន៖ ជ្រើសរើសតាមការប្រើប្រាស់ពិត មិនមែនតាមតួលេខធំបំផុតប៉ុណ្ណោះ</h2>
+        <p>សម្រាប់ការធ្វើដំណើរខ្លីក្នុងទីក្រុង Joy Bean គឺសន្សំសំចៃ និងងាយប្រើ។ ប្រសិនបើត្រូវការចម្ងាយបើកបរច្រើន កម្លាំងខ្លាំង និងផាសុកភាពល្អជាង EX3 Lithium ឬ Luna អាចសមស្របជាង។ ប្រសិនបើផ្តោតលើសុវត្ថិភាព និងភាពធន់ គួរយកចិត្តទុកដាក់លើថ្ម LFP ហ្វ្រាំង Disc ប្រព័ន្ធ TCS និងសំបកកង់គ្មានបំពង់ខាងក្នុង។</p>
+        <div class="tag-row"><span class="tag">ប្រភេទថ្ម</span><span class="tag">ល្បឿនសាក</span><span class="tag">សុវត្ថិភាពហ្វ្រាំង</span><span class="tag">ផាសុកភាព</span><span class="tag">កម្លាំងម៉ូទ័រ</span></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span data-lang="zh" class="active">提示：柬埔寨语版本适合作为初稿，正式印刷或发布前建议由本地同事校对专业术语。</span>
+    <span data-lang="en">Note: The Khmer version is suitable as a draft. For official printing or publication, local proofreading is recommended.</span>
+    <span data-lang="km">ចំណាំ៖ កំណែភាសាខ្មែរនេះសមស្របសម្រាប់សេចក្តីព្រាង។ សម្រាប់ការបោះពុម្ព ឬផ្សព្វផ្សាយផ្លូវការ គួរឱ្យបុគ្គលិកក្នុងស្រុកពិនិត្យពាក្យបច្ចេកទេសជាមុន។</span>
+  </footer>
+
+  <script>
+    function setLanguage(lang, button) {
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang === 'en' ? 'en' : 'km';
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+      });
+      document.querySelectorAll('.language-bar button').forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
